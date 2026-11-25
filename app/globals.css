@@ -1,0 +1,566 @@
+@import "tailwindcss";
+
+:root {
+  --background: #F5F0E6;
+  --foreground: #2E1F14;
+  --accent: #C08A3E;
+  --orange: #D2762F;
+  --white: #FFFFFF;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-orange: var(--orange);
+  --color-white: var(--white);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background-color: var(--accent);
+  color: var(--white);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) var(--background);
+}
+
+/* Animations Marquee Infinies (Gauche vers Droite) */
+@keyframes marquee-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-reverse 35s linear infinite;
+}
+
+.animate-marquee-reverse:hover {
+  animation-play-state: paused;
+}
+
+/* Animations Drawer Panel Côté Droit */
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes drawerSlideOut {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+/* Entrées discrètes du site et révélations au défilement */
+@keyframes loaderExit {
+  from { opacity: 1; visibility: visible; }
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
+}
+
+@keyframes loaderSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes headerEnter {
+  from { opacity: 0; transform: translateY(-18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heroEnter {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.site-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--background);
+  animation: loaderExit 0.35s ease 0.7s forwards;
+}
+
+.site-loader__content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.site-loader__logo {
+  display: grid;
+  place-items: center;
+  width: 3.8rem;
+  height: 3.8rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--white);
+  font-size: 1.5rem;
+  font-weight: 800;
+  animation: heroEnter 0.5s ease both;
+}
+
+.site-loader__name {
+  color: var(--foreground);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.site-loader__spinner {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.35rem;
+  border: 2px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  border-top-color: var(--accent);
+  border-radius: 999px;
+  animation: loaderSpin 0.75s linear infinite;
+}
+
+.site-header {
+  animation: headerEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) 0.72s both;
+  will-change: transform, opacity;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(34px);
+  transition: opacity 0.75s ease, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-reveal--short { transition-delay: 0.08s; }
+.scroll-reveal--medium { transition-delay: 0.16s; }
+.scroll-reveal--long   { transition-delay: 0.24s; }
+
+/* Carousel Compétences */
+.skills-track {
+  --skill-card-w: 100%;
+  display: flex;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.skills-card {
+  flex: 0 0 var(--skill-card-w);
+  box-sizing: border-box;
+  padding-right: 1rem;
+}
+
+@media (min-width: 640px) {
+  .skills-track { --skill-card-w: 50%; }
+}
+
+@media (min-width: 1024px) {
+  .skills-track { --skill-card-w: 20%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* =========================================================
+   HERO — animations d'entrée (révélation lettre par lettre,
+   apparition photo, texte latéral, réseaux sociaux)
+   ========================================================= */
+
+@keyframes letterReveal {
+  from {
+    opacity: 0;
+    transform: translateY(0.55em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes letterRevealName {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em) scale(0.94);
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes photoEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(-56px) scale(0.97);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  88% {
+    transform: translateY(5px) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes expandX {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Balayage du texte de gauche à droite (masque clip-path) */
+@keyframes wipeIn {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.hero-wipe {
+  animation: wipeIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.about-wipe {
+  animation: wipeIn 1.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes spinSlow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes socialIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes socialFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.reveal-letter {
+  display: inline-block;
+  animation: letterReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.reveal-letter--name {
+  animation-name: letterRevealName;
+  animation-duration: 0.65s;
+}
+
+.hero-photo-enter {
+  opacity: 0;
+  animation: photoEnter 0.95s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-photo-frame {
+  filter: drop-shadow(0 10px 18px rgba(46, 31, 20, 0.06));
+  transition:
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.5s ease;
+}
+
+.hero-photo-frame:hover {
+  transform: scale(1.04);
+  filter: drop-shadow(0 18px 30px rgba(46, 31, 20, 0.18));
+}
+
+.hero-in-left {
+  opacity: 0;
+  animation: slideInLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-in-up {
+  opacity: 0;
+  animation: slideInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-divider {
+  animation: expandX 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-ring {
+  animation: spinSlow 30s linear infinite;
+}
+
+.hero-social {
+  animation:
+    socialIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0ms) both,
+    socialFloat 5.5s ease-in-out calc(var(--d, 0ms) + 0.7s) infinite;
+}
+
+/* =========================================================
+   CURSEUR PERSONNALISÉ (souris uniquement)
+   ========================================================= */
+
+html.custom-cursor-active,
+html.custom-cursor-active * {
+  cursor: none;
+}
+
+html.custom-cursor-active input,
+html.custom-cursor-active textarea,
+html.custom-cursor-active select {
+  cursor: text;
+}
+
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 999px;
+  transition:
+    opacity 0.3s ease,
+    width 0.3s ease,
+    height 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+  will-change: transform;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  box-shadow: 0 0 10px rgba(192, 138, 62, 0.75);
+}
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 75%, transparent);
+  background: transparent;
+}
+
+.cursor-dot.is-hover {
+  width: 6px;
+  height: 6px;
+  background: var(--orange);
+  box-shadow: 0 0 12px rgba(210, 118, 47, 0.85);
+}
+
+.cursor-ring.is-hover {
+  width: 58px;
+  height: 58px;
+  border-color: color-mix(in srgb, var(--orange) 80%, transparent);
+  background: color-mix(in srgb, var(--orange) 12%, transparent);
+}
+
+/* =========================================================
+   SECTION À PROPOS — animations (déclenchées par .about-revealed)
+   ========================================================= */
+
+@keyframes photoFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.about-letter {
+  opacity: 0;
+}
+
+.about-revealed .about-letter {
+  animation: letterReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.about-photo {
+  opacity: 0;
+}
+
+.about-revealed .about-photo {
+  animation: photoFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.about-photo-frame {
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.45s ease;
+}
+
+.about-photo-frame:hover {
+  transform: scale(1.03);
+  box-shadow: 0 26px 60px rgba(46, 31, 20, 0.22);
+}
+
+.about-quote {
+  opacity: 0;
+}
+
+.about-revealed .about-quote {
+  animation: slideInLeft 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.about-fade-up {
+  opacity: 0;
+}
+
+.about-revealed .about-fade-up {
+  animation: slideInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.about-info {
+  position: relative;
+  padding-left: 0.9rem;
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.about-revealed .about-info {
+  opacity: 1;
+  transform: none;
+  animation: slideInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  transition:
+    background-color 0.35s ease,
+    transform 0.35s ease;
+}
+
+.about-revealed .about-info:hover {
+  transform: translateY(-2px);
+}
+
+.about-info:hover {
+  background-color: color-mix(in srgb, var(--accent) 6%, transparent);
+}
+
+.about-info-marker {
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  bottom: 0.35rem;
+  width: 3px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--accent), var(--orange));
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-info:hover .about-info-marker {
+  transform: scaleY(1);
+}
+
+/* =========================================================
+   BOUTON RETOUR EN HAUT D'ÉCRAN
+   ========================================================= */
+
+.back-to-top {
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease,
+    background-color 0.3s ease;
+}
+
