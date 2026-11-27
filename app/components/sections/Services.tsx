@@ -2,197 +2,220 @@
 
 import { useEffect, useRef, useState } from "react";
 import { texts } from "@/app/lib/texts";
+import LetterReveal from "@/app/components/ui/LetterReveal";
+import SectionDescription from "@/app/components/ui/SectionDescription";
 
-interface Service {
+interface ServiceItem {
+  step: string;
   title: string;
   description: string;
-  tags: readonly string[];
-  icon?: React.ReactNode;
-  illustration?: React.ReactNode;
+  tags: string[];
 }
 
-function IllustrationWebMobile() {
-  return (
-    <svg viewBox="0 0 220 150" className="w-full h-full">
-      <ellipse cx="110" cy="110" rx="95" ry="30" fill="var(--accent)" opacity="0.12" />
-      <rect x="28" y="35" width="110" height="68" rx="6" fill="var(--foreground)" opacity="0.92" />
-      <rect x="35" y="41" width="96" height="52" rx="2" fill="#1c130c" />
-      <rect x="42" y="50" width="34" height="4" rx="2" fill="var(--accent)" />
-      <rect x="42" y="59" width="50" height="3" rx="1.5" fill="#efe6d8" opacity="0.6" />
-      <rect x="42" y="66" width="40" height="3" rx="1.5" fill="#efe6d8" opacity="0.4" />
-      <rect x="42" y="73" width="46" height="3" rx="1.5" fill="#efe6d8" opacity="0.5" />
-      <rect x="18" y="103" width="130" height="7" rx="3.5" fill="var(--foreground)" opacity="0.75" />
-      <rect x="150" y="28" width="46" height="86" rx="9" fill="#ffffff" stroke="var(--foreground)" strokeOpacity="0.15" strokeWidth="2" />
-      <rect x="157" y="40" width="32" height="24" rx="3" fill="var(--accent)" opacity="0.25" />
-      <rect x="157" y="70" width="32" height="4" rx="2" fill="var(--foreground)" opacity="0.5" />
-      <rect x="157" y="78" width="22" height="4" rx="2" fill="var(--foreground)" opacity="0.3" />
-      <circle cx="173" cy="103" r="4" fill="var(--accent)" />
-    </svg>
-  );
-}
-
-function IllustrationDesign() {
-  return (
-    <svg viewBox="0 0 220 150" className="w-full h-full">
-      <ellipse cx="110" cy="112" rx="95" ry="28" fill="var(--accent)" opacity="0.12" />
-      <rect x="34" y="28" width="112" height="72" rx="6" fill="#ffffff" stroke="var(--foreground)" strokeOpacity="0.15" strokeWidth="2" />
-      <rect x="44" y="38" width="40" height="24" rx="3" fill="var(--accent)" opacity="0.3" />
-      <rect x="88" y="38" width="46" height="11" rx="3" fill="var(--foreground)" opacity="0.15" />
-      <rect x="88" y="51" width="30" height="11" rx="3" fill="var(--foreground)" opacity="0.1" />
-      <rect x="44" y="66" width="90" height="24" rx="3" fill="var(--foreground)" opacity="0.08" />
-      <rect x="70" y="100" width="16" height="8" fill="var(--foreground)" opacity="0.2" />
-      <rect x="156" y="46" width="38" height="64" rx="8" fill="#ffffff" stroke="var(--foreground)" strokeOpacity="0.15" strokeWidth="2" />
-      <rect x="162" y="54" width="26" height="18" rx="2" fill="var(--accent)" opacity="0.25" />
-      <rect x="162" y="76" width="26" height="4" rx="2" fill="var(--foreground)" opacity="0.4" />
-      <circle cx="34" cy="112" r="8" fill="var(--accent)" />
-      <circle cx="48" cy="118" r="6" fill="var(--foreground)" opacity="0.6" />
-      <circle cx="24" cy="122" r="5" fill="var(--accent)" opacity="0.5" />
-    </svg>
-  );
-}
-
-function IllustrationHosting() {
-  return (
-    <svg viewBox="0 0 220 150" className="w-full h-full">
-      <ellipse cx="110" cy="112" rx="95" ry="28" fill="var(--accent)" opacity="0.12" />
-      <path d="M150 60c14 0 24 10 24 22 0 11-9 20-20 20h-46c-10 0-19-8-19-18 0-9 7-17 17-18 2-11 12-19 24-19 10 0 19 6 20 13z" fill="var(--accent)" opacity="0.9" />
-      <path d="M150 65v22m0 0l-9-9m9 9l9-9" stroke="#ffffff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-      <rect x="30" y="58" width="76" height="18" rx="4" fill="var(--foreground)" opacity="0.85" />
-      <rect x="30" y="80" width="76" height="18" rx="4" fill="var(--foreground)" opacity="0.75" />
-      <rect x="30" y="102" width="76" height="18" rx="4" fill="var(--foreground)" opacity="0.65" />
-      <circle cx="40" cy="67" r="2.5" fill="var(--accent)" />
-      <circle cx="40" cy="89" r="2.5" fill="var(--accent)" />
-      <circle cx="40" cy="111" r="2.5" fill="var(--accent)" />
-      <rect x="150" y="98" width="40" height="24" rx="5" fill="#1c130c" />
-      <text x="157" y="115" fontSize="12" fill="var(--accent)" fontFamily="monospace">{">_"}</text>
-    </svg>
-  );
-}
-
-function IllustrationArchitecture() {
-  return (
-    <svg viewBox="0 0 220 150" className="w-full h-full">
-      <ellipse cx="110" cy="112" rx="95" ry="28" fill="var(--accent)" opacity="0.12" />
-      <rect x="26" y="26" width="100" height="72" rx="6" fill="#ffffff" stroke="var(--foreground)" strokeOpacity="0.15" strokeWidth="2" />
-      <rect x="38" y="38" width="30" height="16" rx="3" fill="var(--accent)" opacity="0.25" />
-      <rect x="78" y="38" width="34" height="16" rx="3" fill="var(--foreground)" opacity="0.1" />
-      <path d="M53 54v8M95 54v8" stroke="var(--foreground)" strokeOpacity="0.35" strokeWidth="2" />
-      <rect x="38" y="66" width="30" height="16" rx="3" fill="var(--foreground)" opacity="0.1" />
-      <rect x="78" y="66" width="34" height="16" rx="3" fill="var(--accent)" opacity="0.25" />
-      <rect x="140" y="30" width="20" height="60" rx="4" fill="var(--foreground)" opacity="0.08" />
-      <rect x="164" y="30" width="20" height="60" rx="4" fill="var(--foreground)" opacity="0.08" />
-      <rect x="188" y="30" width="20" height="60" rx="4" fill="var(--foreground)" opacity="0.08" />
-      <rect x="144" y="38" width="12" height="10" rx="2" fill="var(--accent)" opacity="0.6" />
-      <rect x="168" y="50" width="12" height="10" rx="2" fill="var(--accent)" opacity="0.5" />
-      <rect x="192" y="62" width="12" height="10" rx="2" fill="var(--accent)" opacity="0.9" />
-      <circle cx="46" cy="118" r="14" fill="none" stroke="var(--accent)" strokeWidth="4" strokeDasharray="8 6" />
-      <path d="M56 108l4 2-2 4" stroke="var(--accent)" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-    </svg>
-  );
-}
-
-const servicesData = texts.services.items;
-
-const serviceIcons = [
-  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" /></svg>,
-  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536M9 11l6.586-6.586a2 2 0 112.828 2.828L11.828 13.83H9V11z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 19h14" /></svg>,
-  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 15a4 4 0 004 4h10a4 4 0 000-8 5 5 0 00-9.6-1.5A4 4 0 003 15z" /></svg>,
-  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" /></svg>,
+const SERVICES_DATA: ServiceItem[] = [
+  {
+    step: "01",
+    title: "Architecture & Conception",
+    description:
+      "Analyse des besoins, architecture logicielle, modélisation UML et conception technique des projets.",
+    tags: ["UML", "Analyse", "Agile / Scrum"],
+  },
+  {
+    step: "02",
+    title: "UI / UX & Design",
+    description:
+      "Conception d'interfaces, expérience utilisateur, maquettes et prototypes responsive et ergonomiques.",
+    tags: ["Figma", "Design System", "Prototypage"],
+  },
+  {
+    step: "03",
+    title: "Développement Web & Mobile",
+    description:
+      "Développement d'applications Web et mobile, intégration Frontend et Backend, création d'applications performantes.",
+    tags: ["Next.js", "Flutter", "React", "Backend"],
+  },
+  {
+    step: "04",
+    title: "Hébergement & DevOps",
+    description:
+      "Configuration serveur, hébergement d'applications, déploiement et mise en production, maintenance et intégration continue.",
+    tags: ["Docker", "CI/CD", "Serveur", "VPS"],
+  },
 ];
 
-const serviceIllustrations = [
-  <IllustrationWebMobile />,
-  <IllustrationDesign />,
-  <IllustrationHosting />,
-  <IllustrationArchitecture />,
-];
-
-function ServiceCard({ service, index }: { service: Service; index: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: visible ? `${index * 100}ms` : "0ms" }}
-      className={`group relative rounded-2xl bg-white/70 border border-foreground/10 shadow-sm hover:shadow-xl transition-all duration-700 ease-out hover:-translate-y-1.5 overflow-hidden ${
-        visible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-      }`}
-    >
-      <div className="relative w-full aspect-[16/7] bg-accent/[0.06] transition-transform duration-500 group-hover:scale-[1.03]">
-        {service.illustration}
-      </div>
-
-      <div className="p-4 sm:p-5 pt-3.5">
-        <div className="flex items-center gap-2.5 mb-2">
-          <div className="w-9 h-9 shrink-0 rounded-lg bg-accent/15 text-accent flex items-center justify-center transition-all duration-300 group-hover:bg-accent group-hover:text-white group-hover:rotate-6">
-            {service.icon}
-          </div>
-          <h3 className="text-base sm:text-lg font-bold text-foreground">
-            {service.title}
-          </h3>
-        </div>
-
-        <p className="text-xs sm:text-sm text-foreground/70 leading-relaxed mb-3.5">
-          {service.description}
-        </p>
-
-        <div className="flex flex-wrap gap-1.5">
-          {service.tags.map((tag) => (
-            <span
-              key={tag}
-              className="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-accent/10 text-foreground/80 border border-accent/20 transition-colors duration-300 group-hover:bg-accent/20 group-hover:border-accent/40"
-            >
-              {tag}
-            </span>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
+function ServiceIllustration({ index }: { index: number }) {
+  switch (index) {
+    case 0:
+      return (
+        <svg viewBox="0 0 220 112" className="h-full w-full" aria-hidden="true">
+          <rect x="18" y="14" width="128" height="84" rx="10" fill="var(--accent)" fillOpacity="0.1" />
+          <rect x="28" y="24" width="46" height="8" rx="4" fill="var(--accent)" />
+          <rect x="28" y="39" width="66" height="7" rx="3.5" fill="var(--foreground)" fillOpacity="0.75" />
+          <rect x="28" y="52" width="54" height="7" rx="3.5" fill="var(--foreground)" fillOpacity="0.45" />
+          <rect x="28" y="68" width="44" height="18" rx="5" fill="#FFFFFF" stroke="var(--accent)" strokeOpacity="0.35" strokeWidth="1.5" />
+          <rect x="78" y="68" width="44" height="18" rx="5" fill="#FFFFFF" stroke="var(--foreground)" strokeOpacity="0.15" strokeWidth="1.5" />
+          <path d="M50 62 V68 M100 62 V68 M50 62 H100" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+          <rect x="156" y="22" width="44" height="76" rx="10" fill="#FFFFFF" stroke="var(--foreground)" strokeOpacity="0.14" strokeWidth="1.5" />
+          <rect x="164" y="33" width="28" height="14" rx="4" fill="var(--accent)" fillOpacity="0.2" />
+          <rect x="164" y="53" width="28" height="5" rx="2.5" fill="var(--foreground)" fillOpacity="0.4" />
+          <rect x="164" y="63" width="20" height="5" rx="2.5" fill="var(--foreground)" fillOpacity="0.22" />
+          <circle cx="186" cy="83" r="5" fill="var(--orange)" />
+        </svg>
+      );
+    case 1:
+      return (
+        <svg viewBox="0 0 220 112" className="h-full w-full" aria-hidden="true">
+          <rect x="18" y="14" width="132" height="84" rx="10" fill="var(--accent)" fillOpacity="0.1" />
+          <rect x="28" y="24" width="112" height="14" rx="5" fill="#FFFFFF" stroke="var(--foreground)" strokeOpacity="0.1" strokeWidth="1.2" />
+          <circle cx="38" cy="31" r="3" fill="var(--orange)" />
+          <circle cx="48" cy="31" r="3" fill="var(--accent)" />
+          <circle cx="58" cy="31" r="3" fill="var(--foreground)" fillOpacity="0.25" />
+          <rect x="28" y="45" width="52" height="42" rx="6" fill="var(--accent)" fillOpacity="0.22" />
+          <circle cx="54" cy="66" r="10" fill="var(--accent)" fillOpacity="0.45" />
+          <rect x="88" y="46" width="52" height="11" rx="4" fill="var(--foreground)" fillOpacity="0.7" />
+          <rect x="88" y="62" width="44" height="7" rx="3.5" fill="var(--foreground)" fillOpacity="0.3" />
+          <rect x="88" y="74" width="34" height="12" rx="6" fill="var(--orange)" />
+          <rect x="158" y="28" width="42" height="70" rx="9" fill="#FFFFFF" stroke="var(--foreground)" strokeOpacity="0.14" strokeWidth="1.5" />
+          <rect x="165" y="38" width="28" height="22" rx="4" fill="var(--orange)" fillOpacity="0.2" />
+          <rect x="165" y="66" width="28" height="5" rx="2.5" fill="var(--foreground)" fillOpacity="0.45" />
+          <rect x="165" y="76" width="18" height="5" rx="2.5" fill="var(--accent)" />
+        </svg>
+      );
+    case 2:
+      return (
+        <svg viewBox="0 0 220 112" className="h-full w-full" aria-hidden="true">
+          <rect x="18" y="14" width="132" height="84" rx="10" fill="var(--foreground)" fillOpacity="0.92" />
+          <circle cx="31" cy="25" r="2.8" fill="var(--orange)" />
+          <circle cx="41" cy="25" r="2.8" fill="var(--accent)" />
+          <circle cx="51" cy="25" r="2.8" fill="#FFFFFF" fillOpacity="0.35" />
+          <rect x="29" y="38" width="38" height="6" rx="3" fill="var(--accent)" />
+          <rect x="73" y="38" width="44" height="6" rx="3" fill="#FFFFFF" fillOpacity="0.45" />
+          <rect x="38" y="50" width="64" height="6" rx="3" fill="#FFFFFF" fillOpacity="0.75" />
+          <rect x="38" y="62" width="48" height="6" rx="3" fill="var(--orange)" fillOpacity="0.85" />
+          <rect x="29" y="74" width="78" height="6" rx="3" fill="#FFFFFF" fillOpacity="0.35" />
+          <rect x="158" y="24" width="42" height="74" rx="9" fill="#FFFFFF" stroke="var(--foreground)" strokeOpacity="0.16" strokeWidth="1.5" />
+          <rect x="165" y="34" width="28" height="16" rx="4" fill="var(--accent)" fillOpacity="0.22" />
+          <rect x="165" y="56" width="28" height="6" rx="3" fill="var(--foreground)" fillOpacity="0.5" />
+          <rect x="165" y="67" width="22" height="6" rx="3" fill="var(--foreground)" fillOpacity="0.25" />
+          <circle cx="179" cy="84" r="4.5" fill="var(--accent)" />
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 220 112" className="h-full w-full" aria-hidden="true">
+          <rect x="18" y="14" width="124" height="84" rx="10" fill="var(--accent)" fillOpacity="0.1" />
+          <rect x="30" y="25" width="100" height="17" rx="5" fill="#FFFFFF" stroke="var(--foreground)" strokeOpacity="0.12" strokeWidth="1.2" />
+          <circle cx="41" cy="33.5" r="3" fill="var(--accent)" />
+          <rect x="50" y="31" width="44" height="5" rx="2.5" fill="var(--foreground)" fillOpacity="0.55" />
+          <rect x="30" y="48" width="100" height="17" rx="5" fill="#FFFFFF" stroke="var(--foreground)" strokeOpacity="0.12" strokeWidth="1.2" />
+          <circle cx="41" cy="56.5" r="3" fill="var(--orange)" />
+          <rect x="50" y="54" width="54" height="5" rx="2.5" fill="var(--foreground)" fillOpacity="0.55" />
+          <rect x="30" y="71" width="100" height="17" rx="5" fill="#FFFFFF" stroke="var(--foreground)" strokeOpacity="0.12" strokeWidth="1.2" />
+          <circle cx="41" cy="79.5" r="3" fill="var(--accent)" />
+          <rect x="50" y="77" width="38" height="5" rx="2.5" fill="var(--foreground)" fillOpacity="0.55" />
+          <path
+            d="M142 54 Q153 42 164 54 T186 54"
+            stroke="var(--orange)"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            fill="none"
+          />
+          <circle cx="186" cy="54" r="14" fill="var(--accent)" fillOpacity="0.18" stroke="var(--accent)" strokeWidth="1.8" />
+          <path
+            d="M180 54 l4 4 l8 -8"
+            stroke="var(--accent)"
+            strokeWidth="2.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="none"
+          />
+        </svg>
+      );
+  }
 }
 
 export default function Services() {
   const s = texts.services;
+  const gridRef = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
+
+  useEffect(() => {
+    const element = gridRef.current;
+    if (!element) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.16, rootMargin: "0px 0px -40px" }
+    );
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   return (
-    <section id="services" className="py-20 px-4 lg:py-28">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <span className="inline-block text-xs font-semibold tracking-widest text-accent mb-4 uppercase">
+    <section id="services" className="px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-14 max-w-3xl">
+          <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-accent">
             {s.title}
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4 leading-tight">
-            {s.heading}
+          <h2 className="mb-4 text-3xl font-bold leading-tight text-foreground sm:text-4xl lg:text-5xl">
+            <LetterReveal text={s.heading} duration={1500} />
           </h2>
-          <p className="text-base sm:text-lg text-foreground/70 leading-relaxed">
+          <SectionDescription className="text-base leading-relaxed text-foreground/75 sm:text-lg">
             {s.description}
-          </p>
+          </SectionDescription>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 lg:gap-6 max-w-3xl mx-auto">
-          {servicesData.map((service, index) => (
-            <ServiceCard
+        <div
+          ref={gridRef}
+          className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6"
+        >
+          {SERVICES_DATA.map((service, index) => (
+            <div
               key={service.title}
-              service={{ ...service, icon: serviceIcons[index], illustration: serviceIllustrations[index] }}
-              index={index}
-            />
+              style={{
+                transitionDelay: isVisible ? `${index * 150}ms` : "0ms",
+              }}
+              className={`h-full transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[opacity,transform] ${
+                isVisible
+                  ? "translate-x-0 scale-100 opacity-100"
+                  : "-translate-x-7 scale-[0.95] opacity-0"
+              }`}
+            >
+              <article className="group flex h-full flex-col rounded-2xl border border-foreground/10 bg-[#FBF8F2] p-5 shadow-[0_12px_34px_rgba(46,31,20,0.08)] transition-all duration-300 hover:-translate-y-1.5 hover:border-accent/45 hover:shadow-[0_20px_44px_rgba(46,31,20,0.13)]">
+                <div className="relative mb-5 h-32 w-full overflow-hidden rounded-xl border border-foreground/8 bg-background/70 p-2.5">
+                  <span className="absolute left-2.5 top-2.5 rounded-full bg-accent/15 px-2.5 py-0.5 text-[11px] font-bold tracking-wider text-accent">
+                    {service.step}
+                  </span>
+                  <ServiceIllustration index={index} />
+                </div>
+
+                <h3 className="text-lg font-bold leading-snug text-foreground transition-colors duration-300 group-hover:text-accent">
+                  {service.title}
+                </h3>
+
+                <p className="mt-2.5 text-sm leading-relaxed text-foreground/75">
+                  {service.description}
+                </p>
+
+                <div className="mt-auto flex flex-wrap gap-1.5 pt-5">
+                  {service.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-md border border-accent/20 bg-accent/10 px-2.5 py-1 text-[11px] font-semibold text-foreground/80 transition-colors duration-200 group-hover:border-accent/35 group-hover:bg-accent/15"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            </div>
           ))}
         </div>
       </div>

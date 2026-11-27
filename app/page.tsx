@@ -8,10 +8,12 @@ import Contact from "./components/sections/Contact";
 import Footer from "./components/sections/Footer";
 import ScrollReveal from "./components/ui/ScrollReveal";
 import BackToTop from "./components/ui/BackToTop";
+import ScrollProgress from "./components/ui/ScrollProgress";
 
 export default function Home() {
   return (
     <>
+      <ScrollProgress />
       <Hero />
       <ScrollReveal delay="short"><About /></ScrollReveal>
       <ScrollReveal delay="medium"><Services /></ScrollReveal>

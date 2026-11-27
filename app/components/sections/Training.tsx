@@ -1,4 +1,6 @@
 import { texts } from "@/app/lib/texts";
+import LetterReveal from "@/app/components/ui/LetterReveal";
+import SectionDescription from "@/app/components/ui/SectionDescription";
 
 interface SubItem {
   title: string;
@@ -290,15 +292,18 @@ export default function Training() {
             </span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4 leading-tight">
-            {t.heading}
+            <LetterReveal text={t.heading} duration={1500} />
           </h2>
-          <p className="text-base sm:text-lg text-foreground/70 leading-relaxed max-w-2xl">
+          <SectionDescription className="text-base sm:text-lg text-foreground/70 leading-relaxed max-w-2xl">
             {t.description}
-          </p>
+          </SectionDescription>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
-          <div>
+          <div
+            className="training-card"
+            style={{ animationDelay: "2600ms" }}
+          >
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center shrink-0">
                 <IconGraduation />
@@ -316,7 +321,10 @@ export default function Training() {
             </div>
           </div>
 
-          <div>
+          <div
+            className="training-card"
+            style={{ animationDelay: "2800ms" }}
+          >
             <div className="flex items-center gap-3 mb-6">
               <div className="w-10 h-10 rounded-full bg-accent text-white flex items-center justify-center shrink-0">
                 <IconCertificate />

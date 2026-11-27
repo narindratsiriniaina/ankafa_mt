@@ -34,7 +34,7 @@ export default function Footer() {
             LinkedIn
           </a>
           <a
-            href="/cv/Modele CV tsiry 2.0.pdf"
+            href="/cv/Modele%20CV%20tsiry%202.0.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-accent transition-colors font-semibold text-accent"

@@ -5,22 +5,22 @@ import type { CSSProperties } from "react";
 import { texts } from "@/app/lib/texts";
 import LetterReveal from "@/app/components/ui/LetterReveal";
 
-/* Chronologie d'entrée du Hero (durée totale ≈ 3 s) */
+/* Démarre juste avant la fin du splash (2 s), puis entrée rapide ≈ 2 s */
+const START = 1900;
 const TIMING = {
-  greeting: 0,
-  name: 1000,
-  nameUnderline: 2000,
-  specialty: 2050,
-  tagline: 2600,
-  photo: 1150,
-  leftEyebrow: 1600,
-  leftTitle: 1800,
-  leftText: 2000,
-  leftDivider: 2200,
-  cta: 2450,
-  socials: 2300,
+  name: START + 300,
+  nameUnderline: START + 850,
+  specialty: START + 900,
+  tagline: START + 1300,
+  photo: START + 350,
+  leftEyebrow: START + 750,
+  leftTitle: START + 900,
+  leftText: START + 1050,
+  leftDivider: START + 1200,
+  cta: START + 1450,
+  socials: START + 1350,
   socialStagger: 130,
-  decor: 350,
+  decor: START + 150,
 } as const;
 
 function ArrowIcon() {
@@ -72,45 +72,44 @@ export default function Hero() {
 
       <div className="mx-auto grid max-w-7xl items-start gap-4 px-5 pb-4 sm:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,520px)_minmax(0,1fr)] lg:gap-4 lg:px-8 lg:pb-0 xl:px-0">
         {/* Texte à gauche de la photo */}
-        <div className="order-2 max-w-md text-center lg:order-1 lg:mt-48 lg:-translate-x-12 lg:justify-self-end lg:text-left">
-          <span
-            className="hero-in-left mb-4 block text-xs font-semibold uppercase tracking-[0.24em] text-accent"
-            style={{ animationDelay: `${TIMING.leftEyebrow}ms` }}
-          >
-            Des idées aux solutions numériques.
-          </span>
-          <h2
-            className="hero-in-left text-xl font-bold leading-tight text-foreground sm:text-2xl"
-            style={{ animationDelay: `${TIMING.leftTitle}ms` }}
-          >
-            Je transforme vos idées en expériences utiles.
-          </h2>
-          <p
-            className="hero-in-left mt-4 text-sm leading-6 text-foreground/70 sm:text-[15px]"
-            style={{ animationDelay: `${TIMING.leftText}ms` }}
-          >
-            Je conçois des applications web et mobiles intuitives, performantes et bien pensées.
-          </p>
-          <div
-            className="hero-divider mx-auto mt-7 h-0.5 w-24 origin-left bg-gradient-to-r from-accent to-orange lg:mx-0"
-            style={{ animationDelay: `${TIMING.leftDivider}ms` }}
-            aria-hidden="true"
-          />
+        <div className="order-2 mx-auto max-w-md text-center lg:order-1 lg:mt-48 lg:-translate-x-12 lg:justify-self-end lg:text-left">
+          <div className="hero-bio-float">
+            <span
+              className="hero-in-left mb-4 block text-xs font-semibold uppercase tracking-[0.24em] text-accent"
+              style={{ animationDelay: `${TIMING.leftEyebrow}ms` }}
+            >
+              Des idées aux solutions numériques.
+            </span>
+            <h2
+              className="hero-in-left text-xl font-bold leading-tight text-foreground transition-colors duration-300 hover:text-accent sm:text-2xl"
+              style={{ animationDelay: `${TIMING.leftTitle}ms` }}
+            >
+              Je transforme vos idées en expériences utiles.
+            </h2>
+            <p
+              className="hero-in-left mt-4 text-sm leading-6 text-foreground/70 sm:text-[15px]"
+              style={{ animationDelay: `${TIMING.leftText}ms` }}
+            >
+              Je conçois des applications web et mobiles intuitives, performantes et bien pensées.
+            </p>
+            <div
+              className="hero-divider mx-auto mt-7 h-0.5 w-24 origin-left bg-gradient-to-r from-accent to-orange lg:mx-0"
+              style={{ animationDelay: `${TIMING.leftDivider}ms` }}
+              aria-hidden="true"
+            />
+          </div>
         </div>
 
         {/* Colonne centrale : textes animés + photo */}
         <div className="order-1 flex flex-col items-center text-center lg:order-2">
-          <p className="mb-3 text-sm font-medium uppercase tracking-[0.22em] text-accent">
-            <LetterReveal text={h.greeting} delay={TIMING.greeting} step={35} />
-          </p>
           <h1
-            className="hero-wipe text-2xl font-extrabold leading-none tracking-tight text-foreground sm:text-3xl lg:text-3xl"
+            className="hero-wipe max-w-[22ch] text-[22px] font-extrabold leading-[1.15] tracking-tight text-foreground sm:text-3xl lg:text-[32px]"
             style={{ animationDelay: `${TIMING.name}ms` }}
           >
             <LetterReveal
-              text="Narindra Tsiry"
+              text={h.name}
               delay={TIMING.name}
-              step={45}
+              duration={1400}
               className="reveal-letter reveal-letter--name"
             />
           </h1>
@@ -167,12 +166,12 @@ export default function Hero() {
               />
             </div>
 
-            <div
-              className="hero-in-up absolute bottom-1 left-1/2 z-20 flex w-max max-w-[calc(100%-1rem)] -translate-x-1/2 gap-2 rounded-full border border-white/70 bg-background/95 p-1.5 shadow-lg backdrop-blur-sm sm:gap-3"
+          <div
+            className="hero-in-up absolute bottom-1 left-1/2 z-20 flex w-max max-w-[calc(100%-1rem)] -translate-x-1/2 gap-2 rounded-full border border-white/70 bg-background/95 p-1.5 shadow-lg backdrop-blur-sm sm:gap-3"
               style={{ animationDelay: `${TIMING.cta}ms` }}
             >
-              <a href="#projet" className="inline-flex items-center gap-2 rounded-full bg-accent px-4 py-2.5 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent/90 hover:shadow-[0_8px_20px_rgba(192,138,62,0.4)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-5 sm:text-sm">Voir mes projets <ArrowIcon /></a>
-              <a href="#contact" className="inline-flex items-center rounded-full border border-foreground/15 bg-white/80 px-4 py-2.5 text-xs font-semibold text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-5 sm:text-sm">Me contacter</a>
+              <a href="#projet" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-accent px-5 py-3 text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent/90 hover:shadow-[0_8px_20px_rgba(192,138,62,0.4)] active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-6 sm:text-sm">Voir mes projets <ArrowIcon /></a>
+              <a href="#contact" className="inline-flex min-h-11 items-center rounded-full border border-foreground/20 bg-white/90 px-5 py-3 text-xs font-semibold text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:bg-white hover:text-accent active:scale-[0.97] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-6 sm:text-sm">Me contacter</a>
             </div>
           </div>
         </div>

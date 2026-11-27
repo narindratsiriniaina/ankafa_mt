@@ -75,96 +75,104 @@ export default function NavBar() {
       aria-label="Navigation principale"
     >
       <div
-        className={`flex h-16 items-center justify-between gap-3 border-b px-4 backdrop-blur-md transition-colors duration-300 sm:px-6 lg:px-8 ${
-          isScrolled ? "border-foreground/10 bg-background/95" : "border-transparent bg-background/85"
+        className={`relative flex items-center justify-between gap-3 border-b px-4 backdrop-blur-md transition-all duration-300 ease-out sm:px-6 lg:px-8 ${
+          isScrolled
+            ? "h-14 border-foreground/10 bg-background/95 shadow-[0_10px_30px_rgba(46,31,20,0.10)]"
+            : "h-16 border-transparent bg-background/85"
         }`}
       >
-        {/* Logo + nom : complètement à gauche */}
+        {/* Logo à gauche (sans texte) */}
         <Link
           href="#accueil"
-          className="group flex shrink-0 items-center gap-2.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+          className="group relative z-10 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
           aria-label={texts.nav.backToHome}
+          title={texts.nav.logo}
         >
-          <Image
-            src="/images/logo.png"
-            alt="AM Software Development"
-            width={44}
-            height={44}
-            className="h-10 w-10 rounded-full object-cover transition-transform duration-300 group-hover:scale-105 sm:h-11 sm:w-11"
-            priority
-          />
-          <span className="text-lg font-semibold tracking-tight text-foreground transition-colors duration-300 group-hover:text-accent sm:text-xl lg:text-2xl">
-            {texts.nav.logo}
+          <span className="relative inline-flex transition-transform duration-300 group-hover:scale-105">
+            <Image
+              src="/images/logo.png"
+              alt="Ankafa MT"
+              width={44}
+              height={44}
+              className="h-10 w-10 rounded-full object-cover transition-all duration-300 sm:h-11 sm:w-11"
+              priority
+            />
+            <span aria-hidden="true" className="nav-logo-ring" />
           </span>
         </Link>
 
-        {/* Navigation + actions : vers la droite */}
-        <div className="flex items-center gap-3 md:gap-6 lg:gap-8">
-          <ul className="hidden items-center gap-6 md:flex lg:gap-8">
-            {navLinks.map((link) => {
-              const isActive = activeSection === link.href;
-              return (
-                <li key={link.href}>
-                  <Link
-                    href={link.href}
-                    aria-current={isActive ? "true" : undefined}
-                    className={`relative inline-block whitespace-nowrap py-1 text-[15px] font-medium transition-all duration-300 after:absolute after:-bottom-0.5 after:left-0 after:h-[2px] after:bg-accent after:transition-all after:duration-300 hover:-translate-y-px focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
-                      isActive
-                        ? "text-accent after:w-full"
-                        : "text-foreground after:w-0 hover:text-accent hover:after:w-full"
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
+        {/* Liens de navigation centrés (Contact géré par le bouton pilule) */}
+        <ul className="absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 items-center gap-5 md:flex lg:gap-7">
+          {navLinks
+            .filter((link) => link.href !== "#contact")
+            .map((link) => {
+            const isActive = activeSection === link.href;
+            return (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  aria-current={isActive ? "true" : undefined}
+                  className={`relative inline-block whitespace-nowrap py-1 text-[13px] font-semibold uppercase tracking-wider transition-all duration-300 after:absolute after:-bottom-0.5 after:left-0 after:h-[2px] after:bg-accent after:transition-all after:duration-300 hover:-translate-y-px focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${
+                    isActive
+                      ? "text-accent after:w-full"
+                      : "text-foreground/80 after:w-0 hover:text-accent hover:after:w-full"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
 
-          {/* Bouton Télécharger : extrémité droite */}
-          <a
-            href="/cv/Modele CV tsiry 2.0.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden items-center gap-2 bg-accent px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent/90 hover:shadow-[0_8px_20px_rgba(192,138,62,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:inline-flex"
+        {/* Bouton CTA pilule à droite */}
+        <a
+          href="#contact"
+          className="relative z-10 hidden min-h-11 items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-[13px] font-bold uppercase tracking-wider text-white shadow-[0_8px_20px_rgba(192,138,62,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-accent/90 hover:shadow-[0_12px_26px_rgba(192,138,62,0.45)] active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:inline-flex"
+        >
+          Me contacter
+          <svg
+            className="h-4 w-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
           >
-            <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-              />
-            </svg>
-            <span>Télécharger</span>
-          </a>
+            <path
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"
+            />
+          </svg>
+        </a>
 
-          {/* Bouton menu mobile */}
-          <button
-            onClick={() => setIsOpen(!isOpen)}
-            className="z-10 rounded-lg p-2 transition-colors duration-300 hover:bg-accent/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
-            aria-label={isOpen ? texts.nav.closeMenu : texts.nav.openMenu}
-            aria-expanded={isOpen}
-          >
-            <div className="relative flex h-5 w-6 flex-col justify-between">
-              <span
-                className={`h-0.5 w-full bg-foreground transition-all duration-300 ${
-                  isOpen ? "translate-y-[9px] rotate-45" : ""
-                }`}
-              />
-              <span
-                className={`h-0.5 w-full bg-foreground transition-all duration-300 ${
-                  isOpen ? "opacity-0" : ""
-                }`}
-              />
-              <span
-                className={`h-0.5 w-full bg-foreground transition-all duration-300 ${
-                  isOpen ? "-translate-y-[9px] -rotate-45" : ""
-                }`}
-              />
-            </div>
-          </button>
-        </div>
+        {/* Bouton menu mobile */}
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="relative z-10 rounded-lg p-2 transition-colors duration-300 hover:bg-accent/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
+          aria-label={isOpen ? texts.nav.closeMenu : texts.nav.openMenu}
+          aria-expanded={isOpen}
+        >
+          <div className="relative flex h-5 w-6 flex-col justify-between">
+            <span
+              className={`h-0.5 w-full bg-foreground transition-all duration-300 ${
+                isOpen ? "translate-y-[9px] rotate-45" : ""
+              }`}
+            />
+            <span
+              className={`h-0.5 w-full bg-foreground transition-all duration-300 ${
+                isOpen ? "opacity-0" : ""
+              }`}
+            />
+            <span
+              className={`h-0.5 w-full bg-foreground transition-all duration-300 ${
+                isOpen ? "-translate-y-[9px] -rotate-45" : ""
+              }`}
+            />
+          </div>
+        </button>
       </div>
 
       {/* Menu responsive mobile */}
@@ -195,7 +203,7 @@ export default function NavBar() {
           })}
           <li>
             <a
-              href="/cv/Modele CV tsiry 2.0.pdf"
+              href="/cv/Modele%20CV%20tsiry%202.0.pdf"
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setIsOpen(false)}
@@ -203,9 +211,10 @@ export default function NavBar() {
             >
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path
+                  stroke="currentColor"
+                  strokeWidth={2}
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  strokeWidth={2}
                   d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                 />
               </svg>

@@ -9,7 +9,9 @@ export interface Project {
   fullDescription: string;
   features: string[];
   tags: string[];
+  link?: string;
   primaryImage: string;
+  imagePosition?: string;
   images: string[];
 }
 
@@ -34,6 +36,7 @@ export const projectsData: Project[] = [
     ],
     tags: ["Flutter", "Supabase", "Dart", "Geoloc", "Mobile"],
     primaryImage: "/images/CampusMaps/loginCampus.png",
+    imagePosition: "50% 48%",
     images: [
       "/images/CampusMaps/loginCampus.png",
       "/images/CampusMaps/Assistant.png",
@@ -61,6 +64,7 @@ export const projectsData: Project[] = [
     ],
     tags: ["Spring-Boot", "ASP.NET", "React", "MySQL", "E-learning"],
     primaryImage: "/images/plateforme/Plateforme.png",
+    imagePosition: "50% 22%",
     images: [
       "/images/plateforme/Plateforme.png",
       "/images/plateforme/Plateforme1_(2).png",
@@ -88,6 +92,7 @@ export const projectsData: Project[] = [
     ],
     tags: ["Laravel", "REST API", "PostgreSQL", "Docker", "GitHub Actions", "CI/CD"],
     primaryImage: "/images/EDUNOVA/Edunova.png",
+    imagePosition: "50% 10%",
     images: [
       "/images/EDUNOVA/Edunova.png",
       "/images/EDUNOVA/etudiant.png",
@@ -115,6 +120,7 @@ export const projectsData: Project[] = [
     ],
     tags: ["Node.js", "Express", "JavaScript", "MySQL", "Gestion Parc"],
     primaryImage: "/images/DST/dashboard.png",
+    imagePosition: "50% 15%",
     images: [
       "/images/DST/dashboard.png",
       "/images/DST/affectation.png",
@@ -140,8 +146,41 @@ export const projectsData: Project[] = [
     ],
     tags: ["Laravel", "PostgreSQL", "REST API", "Tailwind CSS"],
     primaryImage: "/images/Sampati/Capture d'écran 2026-09-19 232338.png",
+    imagePosition: "50% 22%",
     images: [
-      "/images/Sampati/Capture d'écran 2026-09-19 232338.png"
+      "/images/Sampati/Capture d'écran 2026-09-19 232338.png",
+      "/images/Sampati/Macbook-Air-localhost (1).png",
+      "/images/Sampati/Macbook-Air-localhost (2).png",
+      "/images/Sampati/Macbook-Air-localhost (3).png",
+      "/images/Sampati/Xiaomi-Mi-11i-localhost.png"
+    ]
+  },
+  {
+    id: "soutenance",
+    title: "Gestion des Soutenances",
+    category: "Application Web Full-Stack",
+    subtitle: "Université de Fianarantsoa (EMIT)",
+    role: "Développeur Full-Stack",
+    period: "2026",
+    description:
+      "Plateforme de gestion des soutenances : dépôt de mémoire versionné, planification des jurys, validations et notifications pour l'EMIT.",
+    fullDescription:
+      "Gestion des Soutenances est une plateforme web développée pour l'EMIT (École de Management et d'Innovation Technologique) afin de digitaliser le processus de soutenance : dépôt versionné des mémoires, suivi des validations du jury, planification des jurés et des créneaux, demandes de report et notifications. Elle offre un espace étudiant et un espace administration complets, avec une interface responsive utilisable sur mobile comme sur ordinateur.",
+    features: [
+      "Dépôt de mémoire versionné (PDF) avec historique et validation du jury",
+      "Espace étudiant : ma soutenance, planning & jury, demandes de report",
+      "Espace administration : structure académique, étudiants, enseignants, salles",
+      "Planification manuelle et génération des créneaux et jurys",
+      "Notifications en temps réel, rapports, inventaire et archives",
+      "Interface responsive (mobile et desktop) et authentification sécurisée"
+    ],
+    tags: ["Full-Stack", "Planning & Jury", "Gestion Scolaire", "Notifications", "Responsive"],
+    primaryImage: "/images/Soutenance/Macbook-Air-192.168.2.175.png",
+    imagePosition: "50% 30%",
+    images: [
+      "/images/Soutenance/Macbook-Air-192.168.2.175.png",
+      "/images/Soutenance/Macbook-Air-localhost.png",
+      "/images/Soutenance/Galaxy-Note20-Ultra-localhost.png"
     ]
   },
   {
@@ -162,6 +201,7 @@ export const projectsData: Project[] = [
     ],
     tags: ["Aspnet", "Algorithmique", "UI/UX"],
     primaryImage: "/images/EDT/creneau.png",
+    imagePosition: "50% 18%",
     images: [
       "/images/EDT/creneau.png",
       "/images/EDT/generer.png"

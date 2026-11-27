@@ -38,26 +38,6 @@ body {
   scrollbar-color: var(--accent) var(--background);
 }
 
-/* Animations Marquee Infinies (Gauche vers Droite) */
-@keyframes marquee-reverse {
-  0% {
-    transform: translateX(-50%);
-  }
-  100% {
-    transform: translateX(0%);
-  }
-}
-
-.animate-marquee-reverse {
-  display: flex;
-  width: max-content;
-  animation: marquee-reverse 35s linear infinite;
-}
-
-.animate-marquee-reverse:hover {
-  animation-play-state: paused;
-}
-
 /* Animations Drawer Panel Côté Droit */
 @keyframes drawerSlideIn {
   from {
@@ -77,8 +57,23 @@ body {
   }
 }
 
+@keyframes showcaseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 .animate-drawer-in {
   animation: drawerSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-showcase-in {
+  animation: showcaseIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-fade-in {
@@ -112,7 +107,7 @@ body {
   display: grid;
   place-items: center;
   background: var(--background);
-  animation: loaderExit 0.35s ease 0.7s forwards;
+  animation: loaderExit 0.35s ease 1.65s forwards;
 }
 
 .site-loader__content {
@@ -133,6 +128,22 @@ body {
   font-size: 1.5rem;
   font-weight: 800;
   animation: heroEnter 0.5s ease both;
+}
+
+/* Anneau doré en rotation infinie autour du logo du splash */
+.site-loader__logo-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.site-loader__ring {
+  position: absolute;
+  inset: -0.6rem;
+  border-radius: 999px;
+  border: 2px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+  border-top-color: var(--accent);
+  animation: loaderSpin 2.6s linear infinite;
+  pointer-events: none;
 }
 
 .site-loader__name {
@@ -156,6 +167,21 @@ body {
   will-change: transform, opacity;
 }
 
+/* Anneau en rotation infinie autour du logo de la NavBar (toutes les pages) */
+.nav-logo-ring {
+  position: absolute;
+  inset: -5px;
+  border-radius: 999px;
+  border: 1.5px dashed color-mix(in srgb, var(--accent) 60%, transparent);
+  animation: spinSlow 10s linear infinite;
+  transition: border-color 0.3s ease;
+  pointer-events: none;
+}
+
+.group:hover .nav-logo-ring {
+  border-color: color-mix(in srgb, var(--orange) 80%, transparent);
+}
+
 .scroll-reveal {
   opacity: 0;
   transform: translateY(34px);
@@ -171,7 +197,35 @@ body {
 .scroll-reveal--medium { transition-delay: 0.16s; }
 .scroll-reveal--long   { transition-delay: 0.24s; }
 
-/* Carousel Compétences */
+/* Description de section : apparaît après le titre (déclenchée à la visibilité) */
+.section-desc {
+  opacity: 0;
+}
+
+.section-desc--play {
+  animation: slideInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1)
+    var(--section-desc-delay, 1800ms) both;
+}
+
+/* Cartes de la section Formation : entrée décalée après titre + description */
+.training-card {
+  opacity: 0;
+}
+
+.scroll-reveal.is-visible .training-card {
+  animation: slideInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Cartes de la section Contact : entrée décalée après titre + description */
+.contact-card {
+  opacity: 0;
+}
+
+.scroll-reveal.is-visible .contact-card {
+  animation: slideInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Carousel Compétences — 1 carte (mobile) / 2 (tablette) / 4 (desktop) */
 .skills-track {
   --skill-card-w: 100%;
   display: flex;
@@ -181,7 +235,11 @@ body {
 .skills-card {
   flex: 0 0 var(--skill-card-w);
   box-sizing: border-box;
-  padding-right: 1rem;
+  display: flex;
+  flex-direction: column;
+  /* marge intérieure symétrique : cartes centrées, espacement régulier */
+  padding-inline: 0.5rem;
+  opacity: 0;
 }
 
 @media (min-width: 640px) {
@@ -189,7 +247,289 @@ body {
 }
 
 @media (min-width: 1024px) {
-  .skills-track { --skill-card-w: 20%; }
+  .skills-track { --skill-card-w: 25%; }
+}
+
+@keyframes skillCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.skills-revealed .skills-card {
+  animation: skillCardIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* =========================================================
+   CAROUSEL COVERFLOW 3D — Section Présentation des projets
+   3 cartes alignées : centre (scale 1) + 2 latérales (scale ~0.94)
+   --step calculé pour préserver un espacement net sans masquer les latérales
+   ========================================================= */
+
+.coverflow-root {
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+}
+
+.coverflow {
+  --cw: clamp(210px, 64cqw, 300px);
+  --ch: 440px;
+  --s-side: 0.9;
+  --gap-cf: 12px;
+  --ry: 12deg;
+  --z-side: -36px;
+  --z-active: 28px;
+  --cf-speed: 0.7s;
+  --step: calc(var(--cw) * 0.56);
+
+  position: relative;
+  width: 100%;
+  height: calc(var(--ch) + 16px);
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.coverflow:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 8px;
+  border-radius: 28px;
+}
+
+@media (min-width: 640px) {
+  .coverflow {
+    --cw: clamp(155px, calc((100cqw - 128px) / 2.82), 340px);
+    --ch: 470px;
+    --s-side: 0.93;
+    --gap-cf: 12px;
+    --ry: 12deg;
+    --step: calc(
+      (var(--cw) * 0.511) + var(--gap-cf) + (var(--cw) * var(--s-side) * 0.48)
+    );
+  }
+}
+
+@media (min-width: 1024px) {
+  .coverflow {
+    --cw: clamp(260px, calc((100cqw - 140px) / 2.82), 460px);
+    --ch: 510px;
+    --s-side: 0.94;
+    --gap-cf: clamp(12px, 1.2cqw, 18px);
+    --ry: 12deg;
+    --z-side: -36px;
+    --z-active: 32px;
+    --step: calc(
+      (var(--cw) * 0.511) + var(--gap-cf) + (var(--cw) * var(--s-side) * 0.48)
+    );
+  }
+}
+
+.coverflow__viewport {
+  position: absolute;
+  inset: 0;
+  perspective: 1600px;
+  perspective-origin: 50% 50%;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .coverflow__viewport {
+    overflow: visible;
+  }
+}
+
+.coverflow__glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--cw) * 1.15);
+  height: calc(var(--ch) * 0.8);
+  transform: translate(-50%, -50%);
+  border-radius: 999px;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    color-mix(in srgb, var(--accent) 22%, transparent) 0%,
+    transparent 72%
+  );
+  filter: blur(44px);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.coverflow__card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--cw);
+  height: var(--ch);
+  z-index: 2;
+  cursor: pointer;
+  transform:
+    translate(-50%, -50%)
+    translateX(calc(var(--o, 0) * var(--step)))
+    translateZ(var(--z, 0px))
+    rotateY(calc(var(--o, 0) * var(--ry)))
+    scale(var(--s, 1));
+  transition:
+    transform var(--cf-speed) cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.45s ease,
+    filter 0.5s ease;
+  will-change: transform, opacity;
+}
+
+.coverflow__card[data-state="active"] {
+  --z: var(--z-active);
+  --s: 1;
+  --ry: 0deg;
+  z-index: 30;
+  filter: none;
+}
+
+.coverflow__card[data-state="active"]:hover {
+  --z: calc(var(--z-active) + 12px);
+}
+
+.coverflow__card[data-state="left"],
+.coverflow__card[data-state="right"] {
+  --z: var(--z-side);
+  --s: var(--s-side);
+  z-index: 20;
+  filter: brightness(0.95) saturate(0.95);
+}
+
+.coverflow__card[data-state="hidden"] {
+  --z: -240px;
+  --s: 0.7;
+  opacity: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.coverflow__float {
+  position: absolute;
+  inset: 0;
+}
+
+.coverflow__body {
+  position: absolute;
+  inset: 0;
+}
+
+@keyframes coverflowFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.coverflow__card[data-state="active"] .coverflow__float {
+  animation: coverflowFloat 4.8s ease-in-out infinite;
+}
+
+.coverflow__btn {
+  position: absolute;
+  top: 50%;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  transform: translateY(-50%);
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  background: color-mix(in srgb, var(--background) 85%, transparent);
+  color: var(--accent);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 26px rgba(46, 31, 20, 0.14);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s ease;
+}
+
+.coverflow__btn svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (min-width: 640px) {
+  .coverflow__btn {
+    width: 2.65rem;
+    height: 2.65rem;
+  }
+
+  .coverflow__btn svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+}
+
+.coverflow__btn:hover {
+  background: var(--accent);
+  color: var(--white);
+  transform: translateY(-50%) scale(1.06);
+  box-shadow: 0 14px 30px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.coverflow__btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.coverflow__btn--prev {
+  left: 0.25rem;
+}
+
+.coverflow__btn--next {
+  right: 0.25rem;
+}
+
+@media (min-width: 1024px) {
+  .coverflow__btn--prev { left: 0.25rem; }
+  .coverflow__btn--next { right: 0.25rem; }
+}
+
+.coverflow__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.coverflow__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--foreground) 22%, transparent);
+  transition:
+    width 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.coverflow__dot:hover {
+  background: color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+.coverflow__dot:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.coverflow__dot--active {
+  width: 26px;
+  background: var(--accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 65%, transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -205,6 +545,10 @@ body {
   .scroll-reveal {
     opacity: 1;
     transform: none;
+  }
+
+  .coverflow__card[data-state="active"] .coverflow__float {
+    animation: none !important;
   }
 }
 
@@ -346,6 +690,38 @@ body {
   animation: letterReveal 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Mot entier : les lettres restent groupées (pas de coupure en milieu de mot) */
+.reveal-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* Ancres : le titre de section ne passe pas sous la barre fixe */
+section[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* Lettres encore masquées (le déclenchement se fait à la visibilité) */
+.reveal-letter--pending {
+  opacity: 0;
+}
+
+/* Affichage de droite à gauche : chaque lettre entre par la droite */
+@keyframes letterRevealRtl {
+  from {
+    opacity: 0;
+    transform: translateX(0.45em);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.reveal-letter--rtl {
+  animation-name: letterRevealRtl;
+}
+
 .reveal-letter--name {
   animation-name: letterRevealName;
   animation-duration: 0.65s;
@@ -370,7 +746,36 @@ body {
 
 .hero-in-left {
   opacity: 0;
-  animation: slideInLeft 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: heroBioIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Bio du hero : glissement + flou + légère rotation (entrée stylisée) */
+@keyframes heroBioIn {
+  from {
+    opacity: 0;
+    transform: translateX(-46px) rotate(-1.6deg);
+    filter: blur(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) rotate(0);
+    filter: blur(0);
+  }
+}
+
+/* Flottement continu du bloc bio (démarre après l'entrée) */
+@keyframes heroFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.hero-bio-float {
+  animation: heroFloat 7s ease-in-out 3.8s infinite;
 }
 
 .hero-in-up {
@@ -484,6 +889,22 @@ html.custom-cursor-active select {
   animation: photoFadeUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* Cadre doré décalé autour de la photo (effet subtil) */
+.about-photo-halo {
+  opacity: 0;
+  transition:
+    opacity 0.6s ease 0.45s,
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-revealed .about-photo-halo {
+  opacity: 1;
+}
+
+.about-photo:hover .about-photo-halo {
+  transform: rotate(-2deg) scale(1.015);
+}
+
 .about-photo-frame {
   transition:
     transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
@@ -564,3 +985,15 @@ html.custom-cursor-active select {
     background-color 0.3s ease;
 }
 
+.diamond-shape {
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+.diamond-badge {
+  position: absolute;
+  white-space: nowrap;
+}
+
+.diameter-clip {
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}

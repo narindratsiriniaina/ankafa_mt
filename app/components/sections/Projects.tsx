@@ -5,6 +5,12 @@ import Image from "next/image";
 import { projectsData, Project } from "@/app/lib/projectsData";
 import { texts } from "@/app/lib/texts";
 import ProjectDrawer from "@/app/components/ui/ProjectDrawer";
+import Carousel from "@/app/components/ui/Carousel";
+import LetterReveal from "@/app/components/ui/LetterReveal";
+import SectionDescription from "@/app/components/ui/SectionDescription";
+
+const IMAGE_SIZES =
+  "(max-width: 640px) 60vw, (max-width: 1024px) 320px, 450px";
 
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -37,135 +43,128 @@ export default function Projects() {
     }
   };
 
-  const marqueeProjects = [...projectsData, ...projectsData];
-
-  return (
-    <section id="projet" className="py-20 px-4 bg-background/50 overflow-hidden relative">
-      <div className="max-w-7xl mx-auto mb-12 text-center">
-        <span className="inline-block text-xs font-semibold tracking-widest text-accent mb-3 uppercase">
-          {p.title}
+  const projectItems = projectsData.map((project) => (
+    <article
+      key={project.id}
+      className="group flex h-full flex-col overflow-hidden rounded-[24px] border border-foreground/10 bg-white/85 shadow-[0_18px_45px_rgba(46,31,20,0.12)] backdrop-blur-xl transition-[box-shadow,border-color] duration-300 hover:border-accent/45 hover:shadow-[0_24px_56px_rgba(46,31,20,0.18)]"
+    >
+      <button
+        type="button"
+        onClick={() => handleOpenDrawer(project)}
+        aria-label={`${p.preview} : ${project.title}`}
+        className="relative block h-[180px] w-full shrink-0 overflow-hidden border-b border-foreground/10 bg-foreground/5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-accent sm:h-[196px] lg:h-[224px]"
+      >
+        <Image
+          src={project.primaryImage}
+          alt={project.title}
+          fill
+          sizes={IMAGE_SIZES}
+          style={{ objectPosition: project.imagePosition ?? "center" }}
+          className="object-cover transition-transform duration-700 group-hover:scale-105"
+        />
+        <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+        <span className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-black/65 px-3 py-1 text-[11px] font-semibold text-white opacity-0 backdrop-blur-sm transition-opacity duration-300 group-hover:opacity-100">
+          <svg className="h-3.5 w-3.5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          {p.preview}
         </span>
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-          {p.heading}
-        </h2>
-        <p className="text-foreground/75 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-          {p.description}
+      </button>
+
+      <div className="flex min-h-0 flex-1 flex-col gap-1.5 px-4 pt-3.5 pb-3 lg:px-5 lg:pt-4">
+        <div className="flex items-center justify-between gap-2">
+          <span className="min-w-0 truncate rounded-full bg-accent/12 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-accent">
+            {project.category}
+          </span>
+          {project.period && (
+            <span className="max-w-[46%] shrink-0 truncate text-right text-[11px] font-medium text-foreground/55">
+              {project.period}
+            </span>
+          )}
+        </div>
+
+        <h3 className="line-clamp-1 text-[18px] font-bold leading-snug text-foreground transition-colors duration-300 group-hover:text-accent sm:text-[19px] lg:text-[20px]">
+          {project.title}
+        </h3>
+
+        <p className="line-clamp-2 text-[14px] leading-[1.5] text-foreground/75 sm:line-clamp-3 sm:text-[15px]">
+          {project.description}
         </p>
+
+        <div className="mt-auto flex max-h-[56px] flex-wrap items-center gap-1 overflow-hidden pt-1.5 sm:gap-1.5">
+          {project.tags.slice(0, 4).map((tag) => (
+            <span
+              key={tag}
+              className="rounded-md border border-foreground/10 bg-background/80 px-1.5 py-0.5 text-[10px] font-medium text-foreground/80 sm:px-2 sm:text-[11px]"
+            >
+              {tag}
+            </span>
+          ))}
+          {project.tags.length > 4 && (
+            <span className="px-1 text-[10px] font-semibold text-accent sm:text-[11px]">
+              +{project.tags.length - 4}
+            </span>
+          )}
+        </div>
       </div>
 
-      <div className="relative w-full overflow-hidden py-4">
-        <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-28 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
+      <div className="flex shrink-0 items-center justify-between gap-3 border-t border-foreground/10 bg-background/45 px-4 py-2.5 lg:px-5 lg:py-3">
+        <span className="min-w-0 truncate text-xs font-medium text-foreground/60">
+          {project.role}
+        </span>
 
-        <div className="flex animate-marquee-reverse gap-6 w-max">
-          {marqueeProjects.map((project, index) => (
-            <article
-              key={`${project.id}-${index}`}
-              className="w-[280px] sm:w-[310px] md:w-[340px] lg:w-[360px] bg-white rounded-2xl p-5 shadow-sm hover:shadow-xl transition-all duration-300 border border-foreground/10 flex flex-col justify-between group shrink-0 transform hover:-translate-y-1"
-            >
-              <div>
-                <div
-                  onClick={() => handleOpenDrawer(project)}
-                  className="w-full h-44 sm:h-48 relative rounded-xl mb-4 overflow-hidden bg-accent/5 border border-foreground/5 cursor-pointer group-hover:opacity-95 transition-opacity"
-                >
-                  <Image
-                    src={project.primaryImage}
-                    alt={project.title}
-                    fill
-                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
-                    sizes="(max-width: 768px) 280px, (max-width: 1024px) 310px, 360px"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">
-                      <span className="text-white text-xs font-semibold flex items-center gap-1.5 bg-black/60 px-3 py-1 rounded-full backdrop-blur-sm">
-                      <svg
-                        className="w-3.5 h-3.5 text-accent"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"
-                        />
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                        />
-                      </svg>
-                      {p.preview}
-                    </span>
-                  </div>
-                </div>
+        {project.link ? (
+          <a
+            href={project.link}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-accent px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-all duration-200 hover:bg-orange hover:shadow"
+          >
+            Voir le projet
+            <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </a>
+        ) : (
+          <button
+            type="button"
+            onClick={() => handleOpenDrawer(project)}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-accent px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition-all duration-200 hover:bg-orange hover:shadow"
+          >
+            {p.seeDetail}
+            <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        )}
+      </div>
+    </article>
+  ));
 
-                <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <span className="text-[11px] font-bold text-accent uppercase tracking-wider bg-accent/10 px-2.5 py-0.5 rounded-full">
-                    {project.category}
-                  </span>
-                  {project.period && (
-                    <span className="text-[11px] text-foreground/50 font-medium">
-                      {project.period}
-                    </span>
-                  )}
-                </div>
+  return (
+    <section
+      id="projet"
+      className="relative overflow-x-clip bg-background/50 px-4 py-20 sm:px-6 lg:px-8"
+    >
+      <div className="mb-10 max-w-7xl">
+        <span className="mb-3 inline-block text-xs font-semibold uppercase tracking-widest text-accent">
+          {p.title}
+        </span>
+        <h2 className="mb-4 text-3xl font-bold text-foreground sm:text-4xl lg:text-5xl">
+          <LetterReveal text={p.heading} duration={1500} />
+        </h2>
+        <SectionDescription className="max-w-3xl text-base leading-relaxed text-foreground/75 sm:text-lg">
+          {p.description}
+        </SectionDescription>
+      </div>
 
-                <h3 className="font-bold text-lg text-foreground mb-1.5 line-clamp-1 group-hover:text-accent transition-colors">
-                  {project.title}
-                </h3>
-
-                <p className="text-foreground/70 text-xs sm:text-sm mb-4 line-clamp-2 leading-relaxed">
-                  {project.description}
-                </p>
-
-                <div className="flex flex-wrap gap-1.5 mb-5">
-                  {project.tags.slice(0, 4).map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-[11px] px-2.5 py-0.5 bg-foreground/5 text-foreground/80 rounded-md font-medium border border-foreground/5"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                  {project.tags.length > 4 && (
-                    <span className="text-[11px] px-2 py-0.5 text-accent font-semibold">
-                      +{project.tags.length - 4}
-                    </span>
-                  )}
-                </div>
-              </div>
-
-              <div className="pt-3 border-t border-foreground/10 flex items-center justify-between">
-                <span className="text-xs text-foreground/60 font-medium truncate max-w-[140px]">
-                  {project.subtitle}
-                </span>
-
-                <button
-                  type="button"
-                  onClick={() => handleOpenDrawer(project)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-foreground/5 hover:bg-accent text-foreground hover:text-white text-xs font-semibold transition-all duration-200"
-                >
-                  <span>{p.seeDetail}</span>
-                  <svg
-                    className="w-3.5 h-3.5"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 5l7 7-7 7"
-                    />
-                  </svg>
-                </button>
-              </div>
-            </article>
-          ))}
-        </div>
+      <div className="mx-auto w-full max-w-[1400px]">
+        <Carousel
+          items={projectItems}
+          label={p.heading}
+          className="mx-auto"
+        />
       </div>
 
       <ProjectDrawer

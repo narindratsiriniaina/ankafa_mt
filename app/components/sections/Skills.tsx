@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { texts } from "@/app/lib/texts";
+import LetterReveal from "@/app/components/ui/LetterReveal";
+import SectionDescription from "@/app/components/ui/SectionDescription";
 
 const ICON_SIZE = 22;
+const REVEAL_STAGGER = 90;
 
 const icons: Record<string, React.ReactNode> = {
   spring: (
@@ -72,6 +75,26 @@ export default function Skills() {
   const s = texts.skills;
   const [pos, setPos] = useState({ i: 0, d: 1 });
   const [paused, setPaused] = useState(false);
+  const [revealed, setRevealed] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const element = rootRef.current;
+    if (!element) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setRevealed(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 },
+    );
+
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (paused) return;
@@ -106,18 +129,21 @@ export default function Skills() {
     }));
 
   return (
-    <section id="competences" className="py-20 lg:py-28">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center max-w-2xl mx-auto mb-14">
+    <section id="competences" className="px-5 py-20 sm:px-8 lg:py-28 xl:px-0">
+      <div
+        ref={rootRef}
+        className={`mx-auto max-w-7xl ${revealed ? "skills-revealed" : ""}`}
+      >
+        <div className="mb-14 max-w-3xl">
           <span className="inline-block text-xs font-semibold tracking-widest text-accent mb-4 uppercase">
             {s.title}
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4 leading-tight">
-            {s.heading}
+            <LetterReveal text={s.heading} duration={1500} />
           </h2>
-          <p className="text-base sm:text-lg text-foreground/70 leading-relaxed">
+          <SectionDescription className="text-base sm:text-lg text-foreground/70 leading-relaxed">
             {s.description}
-          </p>
+          </SectionDescription>
         </div>
 
         <div
@@ -130,22 +156,28 @@ export default function Skills() {
             style={{ transform: `translateX(calc(${-pos.i} * var(--skill-card-w)))` }}
           >
             {trackItems.map((skill, i) => (
-              <div key={`${skill.name}-${i}`} className="skills-card">
-                <article className="group h-full bg-white/80 rounded-xl border border-foreground/10 shadow-sm p-5 text-center transition-all duration-500 hover:-translate-y-1 hover:shadow-xl hover:border-accent/40">
-                  <div className="mx-auto w-12 h-12 rounded-lg bg-accent/15 text-accent flex items-center justify-center mb-4 transition-colors duration-300 group-hover:bg-accent group-hover:text-white">
+              <div
+                key={`${skill.name}-${i}`}
+                className="skills-card"
+                style={{ animationDelay: `${(i % skillCount) * REVEAL_STAGGER}ms` }}
+              >
+                <article className="group flex h-full flex-col items-center rounded-2xl border border-foreground/10 bg-white/70 p-5 text-center shadow-[0_2px_12px_rgba(46,31,20,0.05)] transition-all duration-500 ease-out hover:-translate-y-[5px] hover:border-accent/40 hover:shadow-[0_16px_34px_rgba(46,31,20,0.12)]">
+                  <div className="mb-4 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent transition-all duration-300 ease-out group-hover:-translate-y-0.5 group-hover:scale-105 group-hover:bg-accent group-hover:text-white">
                     {icons[skill.icon]}
                   </div>
-                  <h3 className="font-bold text-foreground text-sm sm:text-base leading-snug">
+                  <h3 className="text-sm font-semibold leading-snug text-foreground sm:text-[15px]">
                     {skill.name}
                   </h3>
-                  <p className="text-xs text-foreground/60 mt-1.5">{skill.category}</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-foreground/60">
+                    {skill.category}
+                  </p>
                 </article>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="flex justify-center items-center gap-4 mt-6">
+        <div className="mt-7 flex items-center justify-center gap-4">
           <button
             onClick={prev}
             aria-label="Compétence précédente"
@@ -156,15 +188,15 @@ export default function Skills() {
             </svg>
           </button>
 
-          <div className="flex gap-2">
+          <div className="flex items-center gap-2" aria-label="Pagination des compétences">
             {skills.map((skill, i) => (
               <button
                 key={skill.name}
                 onClick={() => goTo(i)}
-                aria-label={`Aller à la compétence ${skill.name}`}
                 aria-current={pos.i === i}
-                className={`w-2 h-2 rounded-full transition-colors ${
-                  pos.i === i ? "bg-accent" : "bg-foreground/20"
+                aria-label={`Aller à la compétence ${skill.name}`}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  pos.i === i ? "w-5 bg-accent" : "w-1.5 bg-foreground/20 hover:bg-accent/50"
                 }`}
               />
             ))}
