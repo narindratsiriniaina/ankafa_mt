@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const SITE_URL = "https://ankafa-mt.dev";
+const SITE_URL = "https://ankafamatoky07.vercel.app";
 
 export default function robots(): MetadataRoute.Robots {
   return {

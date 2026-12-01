@@ -5,7 +5,7 @@ import NavBar from "./components/navigation/NavBar";
 import LoadingScreen from "./components/ui/LoadingScreen";
 import CustomCursor from "./components/ui/CustomCursor";
 
-const SITE_URL = "https://ankafa-mt.dev";
+const SITE_URL = "https://ankafamatoky07.vercel.app";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -50,6 +50,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Narindra RAKOTONDRAMANANA" }],
   creator: "Ankafa MT",
+  verification: {
+    google: "T8E-ukQChYcl51KObD91z1NYG-4tkVzAWLlvR_BfHmw",
+  },
   openGraph: {
     type: "website",
     locale: "fr_FR",
